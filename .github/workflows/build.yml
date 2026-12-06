@@ -22,10 +22,6 @@ jobs:
             label: macos-arm64
             artifact: trisync-macos-arm64
             src: dist/trisync
-          - os: macos-13          # Intel (x86_64)
-            label: macos-x64
-            artifact: trisync-macos-x64
-            src: dist/trisync
           - os: windows-latest    # x86_64
             label: windows-x64
             artifact: trisync-windows-x64.exe
@@ -34,6 +30,10 @@ jobs:
             label: linux-x64
             artifact: trisync-linux-x64
             src: dist/trisync
+          # 注：macOS Intel (x86_64) 由 macos-13 runner 构建，但该 runner 容量极低、
+          # 常排队数十分钟，故不放在 CI 矩阵中；改为在 Intel Mac 本地用
+          #   pip install pyinstaller && pyinstaller trisync.spec
+          # 构建后手动上传到 Release（产物名 trisync-macos-x64）。
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
