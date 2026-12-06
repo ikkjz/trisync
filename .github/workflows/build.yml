@@ -1,0 +1,84 @@
+name: Build TriSync (macOS / Windows / Linux)
+
+# 推送到 main、推送 v* 标签、或手动触发都会构建三端可执行文件。
+# 推送 v* 标签时额外创建 GitHub Release 并附上三端产物。
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write  # 创建 Release 与上传资产需要
+
+jobs:
+  build:
+    name: Build ${{ matrix.label }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest      # Apple Silicon (arm64)
+            label: macos-arm64
+            artifact: trisync-macos-arm64
+            src: dist/trisync
+          - os: macos-13          # Intel (x86_64)
+            label: macos-x64
+            artifact: trisync-macos-x64
+            src: dist/trisync
+          - os: windows-latest    # x86_64
+            label: windows-x64
+            artifact: trisync-windows-x64.exe
+            src: dist/trisync.exe
+          - os: ubuntu-latest     # x86_64
+            label: linux-x64
+            artifact: trisync-linux-x64
+            src: dist/trisync
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyInstaller
+        run: pip install --upgrade pip pyinstaller
+
+      - name: Build executable
+        run: pyinstaller trisync.spec --noconfirm
+
+      - name: Stage artifact
+        shell: bash
+        run: |
+          mkdir -p out
+          cp "${{ matrix.src }}" "out/${{ matrix.artifact }}"
+          ls -lh out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trisync-${{ matrix.label }}
+          path: out/
+          if-no-files-found: error
+
+  release:
+    name: Publish Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Flatten assets
+        run: |
+          mkdir -p release
+          find artifacts -type f -exec cp {} release/ \;
+          ls -lh release
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: TriSync ${{ github.ref_name }}
+          generate_release_notes: true
+          files: release/*

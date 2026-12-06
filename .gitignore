@@ -2,6 +2,16 @@ data/config.json
 data/cert.pem
 data/key.pem
 data/attachments/
+data/files/
+data/captures/
+data/logs/
 __pycache__/
 *.pyc
 .DS_Store
+
+# PyInstaller 打包产物
+build/
+dist/
+*.spec.bak
+
+# 打包运行时用户数据（冻结模式下落到 ~/.trisync，不在仓库内）

@@ -36,6 +36,27 @@ cd trisync
 
 依赖：Python 3.10+，标准库实现，无需 `pip install`；自签证书由本机 OpenSSL 生成。
 
+## 下载与运行（预构建，免装 Python）
+
+到 [GitHub Releases](https://github.com/ikkjz/trisync/releases) 下载对应平台的单文件可执行：
+
+| 平台 | 文件 |
+|------|------|
+| macOS Apple Silicon | `trisync-macos-arm64` |
+| macOS Intel | `trisync-macos-x64` |
+| Windows x64 | `trisync-windows-x64.exe` |
+| Linux x64 | `trisync-linux-x64` |
+
+macOS / Linux 下载后先赋予执行权限：`chmod +x trisync-*`，然后双击或命令行运行。首次启动需十余秒解压运行时，之后会自动打开控制面板 `http://127.0.0.1:52210`。
+
+> - 运行时数据（配置、自签证书、日志、接收的文件）保存在用户目录 `~/.trisync`（Windows 为 `%USERPROFILE%\.trisync`），不会随程序退出丢失。
+> - 互联要求所有节点的 `psk` 一致；首次运行会自动生成，可在面板「配置」中改成统一值。
+> - macOS 首次运行若提示「无法打开」：右键 → 打开；截图需在「系统设置 → 隐私与安全性 → 屏幕录制」授权。
+> - Windows 未签名的 exe 可能被 SmartScreen 拦截：点「更多信息 → 仍要运行」。
+> - 生成自签证书需要系统有 `openssl`（macOS / Linux 自带；Windows 建议安装 Git for Windows 或 OpenSSL）。
+
+> 每次推送到 `main` 也会在 [Actions](https://github.com/ikkjz/trisync/actions) 产出三端构建工件；推送 `v*` 标签会自动创建 Release。
+
 ## 端口规划
 
 | 端口 | 协议 | 用途 |

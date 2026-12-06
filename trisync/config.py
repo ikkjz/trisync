@@ -5,11 +5,18 @@ import json
 import os
 import platform
 import secrets
+import sys
 import uuid
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = Path(os.environ.get("TRISYNC_DATA_DIR", str(BASE_DIR / "data")))
+# PyInstaller 冻结（onefile）后 BASE_DIR 指向临时解压目录，退出即清空；
+# 因此打包运行时把数据落到稳定的用户目录，配置/证书/日志/接收文件才不会丢失。
+# 仍可通过环境变量 TRISYNC_DATA_DIR 覆盖（开发/双节点自测用）。
+if getattr(sys, "frozen", False) and not os.environ.get("TRISYNC_DATA_DIR"):
+    DATA_DIR = Path.home() / ".trisync"
+else:
+    DATA_DIR = Path(os.environ.get("TRISYNC_DATA_DIR", str(BASE_DIR / "data")))
 CONFIG_PATH = DATA_DIR / "config.json"
 
 DEFAULTS = {
