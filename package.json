@@ -1,0 +1,6 @@
+{
+  "name": "trisync",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LAN P2P peer scheduling prototype — discovery, TLS session, PSK/HMAC control panel"
+}

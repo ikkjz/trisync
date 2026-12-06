@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TriSync · 对等互联调度</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <div>
+        <h1>TriSync</h1>
+        <p>三端对等互联调度系统</p>
+      </div>
+    </div>
+    <div class="local-meta" id="localMeta">本机节点加载中…</div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>本机节点</h2>
+      <div class="field">
+        <label for="deviceName">设备名</label>
+        <input id="deviceName" type="text" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="psk">预共享密钥 PSK</label>
+        <input id="psk" type="password" autocomplete="off">
+      </div>
+      <div class="field row check-grid">
+        <label class="check"><input type="checkbox" id="allowShell"> 远程终端</label>
+        <label class="check"><input type="checkbox" id="allowFile"> 文件传输</label>
+        <label class="check"><input type="checkbox" id="allowScreen"> 屏幕截图</label>
+        <label class="check"><input type="checkbox" id="allowClipboard"> 剪贴板</label>
+        <label class="check"><input type="checkbox" id="allowPower"> 电源控制</label>
+        <label class="check"><input type="checkbox" id="allowInput"> 输入注入</label>
+      </div>
+      <div class="ports" id="ports"></div>
+      <button id="saveSettings" class="btn primary">保存设置</button>
+      <p class="hint">端口与 PSK 修改后需重启程序生效；所有节点的 PSK 必须保持一致。</p>
+    </section>
+
+    <section class="card">
+      <h2>在线节点</h2>
+      <div class="manual">
+        <input id="manualHost" placeholder="对端 IP，如 192.168.1.20" autocomplete="off">
+        <input id="manualPort" placeholder="52200" class="port" autocomplete="off">
+        <button id="manualConnect" class="btn">连接</button>
+      </div>
+      <ul id="peerList" class="peer-list"></ul>
+    </section>
+
+    <section class="card wide">
+      <h2>当前会话</h2>
+      <div class="command-panel">
+        <select id="sessionSelect"></select>
+        <input id="commandInput" placeholder="输入 status 查看状态，或输入 shell 命令（需对端开启远程终端）" autocomplete="off">
+        <button id="runCommand" class="btn primary">执行</button>
+      </div>
+      <div class="quick-actions">
+        <button class="btn small" data-command="status">节点状态</button>
+        <button class="btn small" data-command="screen.capture">截屏一帧</button>
+        <button class="btn small" data-command="clipboard.get">读取剪贴板</button>
+        <button class="btn small" data-command="file.list">文件列表</button>
+      </div>
+      <pre id="commandResult" class="result">尚未执行命令。</pre>
+      <ul id="sessionList" class="session-list"></ul>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

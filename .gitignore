@@ -1,0 +1,7 @@
+data/config.json
+data/cert.pem
+data/key.pem
+data/attachments/
+__pycache__/
+*.pyc
+.DS_Store
